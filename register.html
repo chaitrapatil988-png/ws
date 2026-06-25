@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly — Membership Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css?v=1.1">
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .register-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+  }
+  .register-card {
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 48px;
+    width: 100%;
+    max-width: 700px; /* Wider for application form */
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .register-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+  }
+  .register-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+    color: white;
+  }
+  .register-card p {
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .form-section-title {
+    font-size: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    color: #feca57;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .form-group {
+    flex: 1;
+    margin-bottom: 0; /* Reset margin since it's in a row usually */
+  }
+  .form-group.full {
+    flex: 0 0 100%;
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: #ff6b6b;
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 4px rgba(255,107,107,0.1);
+  }
+  .form-group select option {
+    background: #222;
+    color: white;
+  }
+  .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+  }
+  .checkbox-label input {
+    accent-color: #ff6b6b;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 32px;
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,107,107,0.3);
+  }
+  .toggle-auth {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+  }
+  .toggle-auth a {
+    color: #feca57;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+  }
+  .toggle-auth a:hover {
+    color: #ff6b6b;
+  }
+  .error-msg {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 6px;
+    display: none;
+    text-align: left;
+    font-weight: 500;
+  }
+  .form-group input.invalid-input {
+    border-color: #ff6b6b !important;
+    background: rgba(255, 107, 107, 0.05);
+  }
+</style>
+  <link rel="icon" href="stackly_logo_final.webp" type="image/webp">
+</head>
+<body class="aurora-bg" style="background: linear-gradient(135deg, rgba(15,23,42,0.82), rgba(30,41,59,0.65)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll; background-blend-mode: soft-light;">
+
+<video autoplay loop muted playsinline style="position: fixed; top: 0; left: 0; min-width: 100%; min-height: 100%; z-index: -2; object-fit: cover; filter: brightness(0.45) contrast(1.15); opacity: 0.75;">
+  <source src="https://assets.mixkit.co/videos/preview/mixkit-red-ink-in-water-1184-large.mp4" type="video/mp4">
+</video>
+
+
+
+
+<div class="register-container">
+  <div class="register-card">
+    
+    <div style="text-align: center; margin-bottom: 20px;">
+      <a href="index.html" style="text-decoration: none; display: inline-block;">
+        <img src="stackly_logo_final.webp" alt="Stackly Logo" style="height: 75px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.3));">
+      </a>
+    </div>
+
+    <h1>Membership Application</h1>
+    <p>Complete your profile to unlock the full Stackly experience.</p>
+    
+    <form id="registerForm" novalidate onsubmit="handleRegister(event)">
+      
+      <div class="form-section-title">1. Personal Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="fnameInput" placeholder="Jane" pattern="[A-Za-z]+" title="Only alphabetic characters are allowed.">
+          <div class="error-msg" id="fnameError"></div>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lnameInput" placeholder="Doe" pattern="[A-Za-z]+" title="Only alphabetic characters are allowed.">
+          <div class="error-msg" id="lnameError"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="emailInput" placeholder="jane@gmail.com" pattern="^[^\s@]+@gmail\.com$" title="Email must end with @gmail.com.">
+          <div class="error-msg" id="emailError"></div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phoneInput" placeholder="9876543210" pattern="\d{10}" maxlength="10" title="Only numeric values of exactly 10 digits allowed.">
+          <div class="error-msg" id="phoneError"></div>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Date of Birth</label>
+        <input type="date" id="dobInput">
+        <div class="error-msg" id="dobError"></div>
+      </div>
+
+      <div class="form-section-title">2. Shipping Address</div>
+      <div class="form-group full">
+        <label>Street Address</label>
+        <input type="text" id="streetInput" placeholder="123 Library Lane, Apt 4B">
+        <div class="error-msg" id="streetError"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="cityInput" placeholder="Mumbai">
+          <div class="error-msg" id="cityError"></div>
+        </div>
+        <div class="form-group">
+          <label>ZIP / Postal Code</label>
+          <input type="text" id="zipInput" placeholder="400001">
+          <div class="error-msg" id="zipError"></div>
+        </div>
+      </div>
+
+      <div class="form-section-title">3. Reading Profile</div>
+      <div class="form-group full">
+        <label>Primary Interest</label>
+        <select id="roleInput">
+          <option value="" disabled selected>Select an option...</option>
+          <option value="reader">Leisure Reader</option>
+          <option value="student">Student</option>
+        </select>
+        <div class="error-msg" id="roleError"></div>
+      </div>
+      <div class="form-group full">
+        <label>Favorite Genres (Select at least one)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" name="genre" value="Fiction"> Fiction</label>
+          <label class="checkbox-label"><input type="checkbox" name="genre" value="Sci-Fi"> Sci-Fi & Fantasy</label>
+          <label class="checkbox-label"><input type="checkbox" name="genre" value="Business"> Business</label>
+          <label class="checkbox-label"><input type="checkbox" name="genre" value="Self-Help"> Self-Help</label>
+          <label class="checkbox-label"><input type="checkbox" name="genre" value="History"> History</label>
+          <label class="checkbox-label"><input type="checkbox" name="genre" value="Academic"> Academic</label>
+        </div>
+        <div class="error-msg" id="genreError"></div>
+      </div>
+
+      <div class="form-section-title">4. Account Security</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Create Password</label>
+          <input type="password" id="passwordInput" placeholder="••••••••" oninput="checkPasswordStrength(this.value)" minlength="8">
+          <div class="password-criteria" style="font-size: 12px; color: var(--text-dim); margin-top: 8px; line-height: 1.5;">
+            <div id="req-len" style="transition: color 0.2s;">✗ Minimum 8 characters</div>
+            <div id="req-upper" style="transition: color 0.2s;">✗ At least one uppercase letter</div>
+            <div id="req-lower" style="transition: color 0.2s;">✗ At least one lowercase letter</div>
+            <div id="req-num" style="transition: color 0.2s;">✗ At least one numeric digit</div>
+            <div id="req-spec" style="transition: color 0.2s;">✗ At least one special character</div>
+          </div>
+          <div class="error-msg" id="passwordError"></div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="confirmInput" placeholder="••••••••" minlength="8">
+          <div class="error-msg" id="confirmError"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Application</button>
+    </form>
+    
+    <div class="toggle-auth">
+      <span>Already a member?</span>
+      <a href="login.html">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function checkPasswordStrength(password) {
+    const reqLen = document.getElementById('req-len');
+    const reqUpper = document.getElementById('req-upper');
+    const reqLower = document.getElementById('req-lower');
+    const reqNum = document.getElementById('req-num');
+    const reqSpec = document.getElementById('req-spec');
+
+    const updateReq = (el, condition, text) => {
+      if (condition) {
+        el.style.color = '#2ecc71';
+        el.textContent = '✓ ' + text;
+      } else {
+        el.style.color = 'rgba(255,255,255,0.6)';
+        el.textContent = '✗ ' + text;
+      }
+    };
+
+    updateReq(reqLen, password.length >= 8, 'Minimum 8 characters');
+    updateReq(reqUpper, /[A-Z]/.test(password), 'At least one uppercase letter');
+    updateReq(reqLower, /[a-z]/.test(password), 'At least one lowercase letter');
+    updateReq(reqNum, /\d/.test(password), 'At least one numeric digit');
+    updateReq(reqSpec, /[\W_]/.test(password), 'At least one special character');
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    
+    // Clear previous errors
+    document.querySelectorAll('.error-msg').forEach(el => {
+      el.textContent = '';
+      el.style.display = 'none';
+    });
+    document.querySelectorAll('.form-group input, .form-group select').forEach(input => {
+      input.classList.remove('invalid-input');
+    });
+
+    let isValid = true;
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      const input = document.getElementById(id.replace('Error', 'Input'));
+      el.textContent = msg;
+      el.style.display = 'block';
+      if(input) input.classList.add('invalid-input');
+      isValid = false;
+    }
+
+    const fname = document.getElementById('fnameInput').value.trim();
+    if (!fname) {
+      showError('fnameError', 'Please enter your first name.');
+    } else if (!/^[A-Za-z]+$/.test(fname)) {
+      showError('fnameError', 'First name should accept only alphabetic characters.');
+    }
+
+    const lname = document.getElementById('lnameInput').value.trim();
+    if (!lname) {
+      showError('lnameError', 'Please enter your last name.');
+    } else if (!/^[A-Za-z]+$/.test(lname)) {
+      showError('lnameError', 'Last name should accept only alphabetic characters.');
+    }
+
+    const email = document.getElementById('emailInput').value.trim();
+    if (!email) {
+      showError('emailError', 'Please enter your email address.');
+    } else if (!/^[^\s@]+@gmail\.com$/.test(email)) {
+      showError('emailError', 'Email must end with @gmail.com.');
+    }
+
+    const phone = document.getElementById('phoneInput').value.trim();
+    if (!phone) {
+      showError('phoneError', 'Please enter your phone number.');
+    } else if (!/^\d{10}$/.test(phone)) {
+      showError('phoneError', 'Phone number must be exactly 10 digits.');
+    }
+
+    const dob = document.getElementById('dobInput').value;
+    if (!dob) {
+      showError('dobError', 'Please select your date of birth.');
+    }
+
+    const street = document.getElementById('streetInput').value.trim();
+    if (!street) {
+      showError('streetError', 'Please enter your street address.');
+    }
+
+    const city = document.getElementById('cityInput').value.trim();
+    if (!city) {
+      showError('cityError', 'Please enter your city.');
+    }
+
+    const zip = document.getElementById('zipInput').value.trim();
+    if (!zip) {
+      showError('zipError', 'Please enter your ZIP / Postal Code.');
+    }
+
+    const role = document.getElementById('roleInput').value;
+    if (!role) {
+      showError('roleError', 'Please select your primary interest.');
+    }
+
+    // Favorite genres (Select at least one)
+    const genres = document.querySelectorAll('input[name="genre"]:checked');
+    if (genres.length === 0) {
+      const el = document.getElementById('genreError');
+      el.textContent = 'Please select at least one favorite genre.';
+      el.style.display = 'block';
+      isValid = false;
+    }
+
+    const password = document.getElementById('passwordInput').value;
+    const confirm = document.getElementById('confirmInput').value;
+    if (!password) {
+      showError('passwordError', 'Please enter your password.');
+    } else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(password)) {
+      showError('passwordError', 'Password must be at least 8 characters, with 1 uppercase, 1 lowercase, 1 number, and 1 special character.');
+    }
+
+    if (!confirm) {
+      showError('confirmError', 'Please confirm your password.');
+    } else if (password !== confirm) {
+      showError('confirmError', 'Passwords do not match.');
+    }
+
+    if (isValid) {
+      // Create user
+      let users = [];
+      let rawUsers = localStorage.getItem('pageTurnUsers');
+      if (rawUsers) {
+        try { users = JSON.parse(rawUsers); } catch(e) {}
+      }
+      
+      const exists = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (exists) {
+        showError('emailError', 'An account with this email already exists.');
+        return;
+      }
+      
+      const newUser = {
+        name: fname + ' ' + lname,
+        email: email,
+        password: password,
+        phone: phone,
+        dob: dob,
+        street: street,
+        city: city,
+        zip: zip,
+        role: role,
+        genres: Array.from(genres).map(g => g.value)
+      };
+      users.push(newUser);
+      localStorage.setItem('pageTurnUsers', JSON.stringify(users));
+      
+      // Auto login
+      sessionStorage.setItem('pageTurnSession', JSON.stringify({ user: { name: newUser.name, email: newUser.email, role: 'reader' } }));
+      
+      alert('Application submitted successfully! Welcome to Stackly.');
+      window.location.href = 'dashboard.html';
+    }
+  }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</html>

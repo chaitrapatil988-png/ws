@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly — Kids Books</title>
+<meta name="description" content="Shop the best children's books, picture books, early readers, and young adult novels. Spark your child's imagination with Stackly Kids.">
+<link rel="stylesheet" href="styles.css?v=1.1">
+<style>
+  .kids-hero {
+    background: linear-gradient(rgba(11, 17, 32, 0.72), rgba(11, 17, 32, 0.72)), url('assets/kids_bg.webp');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .kids-hero::before {
+    content: '📚 ⭐ 🦁 🐘 🚀 🌈 🦋 🎨 🎠 🐶 🦄 🌟';
+    position: absolute;
+    font-size: 40px;
+    top: 10px;
+    left: 0;
+    right: 0;
+    opacity: 0.12;
+    letter-spacing: 20px;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .kids-hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .kids-hero p {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.95);
+    max-width: 620px;
+    margin: 0 auto 32px;
+    line-height: 1.65;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .age-band {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+  }
+  .age-band:hover {
+    border-color: var(--primary);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+  .age-band-emoji { font-size: 48px; margin-bottom: 12px; }
+  .age-band-label { font-size: 18px; font-weight: 800; color: var(--text-main); }
+  .age-band-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .kids-book-card {
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+  }
+  .kids-book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+    border-color: var(--primary);
+  }
+  .kids-book-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .kids-book-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .kids-age-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  .kids-book-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .kids-book-author {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .kids-book-body > div:last-of-type {
+    margin-top: auto;
+  }
+  .kids-book-price {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .kids-book-oldprice {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    margin-right: 8px;
+  }
+  .kids-book-off {
+    font-size: 13px;
+    color: var(--success);
+    font-weight: 700;
+  }
+  .kids-add-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .kids-add-btn:hover { background: #e0345e; }
+  .category-pill {
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 2px solid var(--border-light);
+    background: var(--surface);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .category-pill:hover, .category-pill.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  body {
+    background-color: #0b1120;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #ffffff !important;
+  }
+  .section-title-v2 {
+    color: #ffffff !important;
+  }
+  .section-title-v2 div {
+    background: linear-gradient(135deg, #f43f5e, #ec4899, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+  }
+  .section-wrapper-v2 {
+    background: linear-gradient(135deg, rgba(10, 16, 32, 0.85), rgba(15, 23, 42, 0.65)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
+  }
+  .kids-style-card {
+    background: rgba(30, 41, 59, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  .ks-title {
+    color: #fff !important;
+  }
+  .ks-author {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+  .kids-books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 1024px) {
+    .kids-books-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .kids-books-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+  <link rel="icon" href="stackly_logo_final.webp" type="image/webp">
+
+</head>
+<body class="mesh-bg" style="background-color: #0b1120;">
+
+<video autoplay loop muted playsinline style="position: fixed; top: 0; left: 0; min-width: 100%; min-height: 100%; z-index: -2; object-fit: cover; filter: brightness(0.35) contrast(1.15); opacity: 0.8;">
+  <source src="https://assets.mixkit.co/videos/preview/mixkit-red-ink-in-water-1184-large.mp4" type="video/mp4">
+</video>
+
+
+<!-- ═══════════════ MEGA HEADER ═══════════════ -->
+<header class="top-header">
+  <div class="header-main">
+    <a href="index.html" class="logo"><img src="stackly_logo_final.webp" alt="Stackly Logo" class="logo-img"></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="kids.html" class="active">Kids</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="offers.html">Offers</a>
+    
+      <div class="mobile-action-icons">
+      <a href="login.html" class="animate-pulse" style="color: var(--text-main); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Log in</a>
+      <a href="register.html" class="btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 8px; text-decoration: none; display: inline-block;">Get Started</a>
+    </div>
+    </nav>
+    <div class="action-icons">
+      <a href="login.html" class="animate-pulse" style="color: var(--text-main); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Log in</a>
+      <a href="register.html" class="btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 8px; text-decoration: none; display: inline-block;">Get Started</a>
+    </div>
+  
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="kids-hero">
+  <h1>🌈 Kids' Book World</h1>
+  <p style="margin-bottom: 0;">Spark curiosity, ignite imagination, and build a lifelong love of reading. Discover thousands of books for every age!</p>
+</section>
+
+<!-- ═══════════════ OFFER STRIP ═══════════════ -->
+<div style="background:linear-gradient(90deg,#ff6b6b,#ee5a24); color:white; padding:12px 40px; display:flex; justify-content:center; align-items:center; gap:16px; font-size:14px; font-weight:700;">
+  <span>🎁</span>
+  <span>BUY 2 GET 1 FREE on all Children's Picture Books — Use code <b>KIDS3</b> at checkout!</span>
+</div>
+
+<!-- ═══════════════ BREADCRUMB ═══════════════ -->
+<div style="max-width:1400px; margin:0 auto; padding:20px 40px; font-size:14px; color:var(--text-muted);">
+  Home / <a href="kids.html" style="color:var(--primary); font-weight:600;">Kids Books</a>
+</div>
+
+<!-- ═══════════════ SHOP BY AGE ═══════════════ -->
+<section id="ageSection" style="max-width:1400px; margin:0 auto 60px; padding:0 40px;">
+  <div class="section-head" style="margin-bottom:32px;">
+    <h2 style="font-size:28px; font-weight:800;">Shop by Age Group</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:20px;">
+    <div class="age-band" onclick="window.location.href='404.html'">
+      <div class="age-band-emoji">👶</div>
+      <div class="age-band-label">0–2 Years</div>
+      <div class="age-band-sub">Board Books & Bath Books</div>
+    </div>
+    <div class="age-band" onclick="window.location.href='404.html'">
+      <div class="age-band-emoji">🐣</div>
+      <div class="age-band-label">3–5 Years</div>
+      <div class="age-band-sub">Picture Books & Nursery</div>
+    </div>
+    <div class="age-band" onclick="window.location.href='404.html'">
+      <div class="age-band-emoji">🧒</div>
+      <div class="age-band-label">6–8 Years</div>
+      <div class="age-band-sub">Early Readers & Phonics</div>
+    </div>
+    <div class="age-band" onclick="window.location.href='404.html'">
+      <div class="age-band-emoji">📚</div>
+      <div class="age-band-label">9–12 Years</div>
+      <div class="age-band-sub">Chapter Books & Series</div>
+    </div>
+    <div class="age-band" onclick="window.location.href='404.html'">
+      <div class="age-band-emoji">🧑‍🎓</div>
+      <div class="age-band-label">13–17 Years</div>
+      <div class="age-band-sub">Young Adult & Teens</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATEGORY FILTER PILLS ═══════════════ -->
+<section style="max-width:1400px; margin:0 auto 40px; padding:0 40px;">
+  <div style="display:flex; gap:12px; overflow-x:auto; padding-bottom:8px;">
+    <button class="category-pill active" onclick="filterBooks('all')">All Books</button>
+    <button class="category-pill" onclick="filterBooks('picture')">Picture Books</button>
+    <button class="category-pill" onclick="filterBooks('board')">Board Books</button>
+    <button class="category-pill" onclick="filterBooks('chapter')">Chapter Books</button>
+  </div>
+</section>
+
+<!-- ═══════════════ KIDS BOOKS GRID ═══════════════ -->
+<section id="allBooks" style="max-width:1400px; margin:0 auto 80px; padding:0 40px;">
+  <div class="section-head" style="margin-bottom:32px;">
+    <h2 style="font-size:28px; font-weight:800;">📖 All Kids Books</h2>
+    <span style="color:var(--text-muted); font-size:14px;">9 books found</span>
+  </div>
+  <div class="kids-books-grid">
+
+    <!-- The Gruffalo -->
+    <div class="kids-book-card" data-category="picture" onclick="showToast('Added The Gruffalo to bag! 🐭')">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80&fm=webp" alt="The Gruffalo">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#d4edda; color:#155724;">Ages 3–6</span>
+        <div class="kids-book-title">The Gruffalo</div>
+        <div class="kids-book-author">Julia Donaldson</div>
+        <div>
+          <span class="kids-book-oldprice">₹399</span>
+          <span class="kids-book-price">₹249</span>
+          <span class="kids-book-off">38% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- The Very Hungry Caterpillar -->
+    <div class="kids-book-card" data-category="board">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80&fm=webp" alt="Very Hungry Caterpillar">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#d1ecf1; color:#0c5460;">Ages 0–3</span>
+        <div class="kids-book-title">The Very Hungry Caterpillar</div>
+        <div class="kids-book-author">Eric Carle</div>
+        <div>
+          <span class="kids-book-oldprice">₹349</span>
+          <span class="kids-book-price">₹199</span>
+          <span class="kids-book-off">43% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- Diary of a Wimpy Kid -->
+    <div class="kids-book-card" data-category="chapter">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80&fm=webp" alt="Diary of a Wimpy Kid">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#fff3cd; color:#856404;">Ages 8–13</span>
+        <div class="kids-book-title">Diary of a Wimpy Kid</div>
+        <div class="kids-book-author">Jeff Kinney</div>
+        <div>
+          <span class="kids-book-oldprice">₹550</span>
+          <span class="kids-book-price">₹349</span>
+          <span class="kids-book-off">37% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- Charlie and the Chocolate Factory -->
+    <div class="kids-book-card" data-category="chapter">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&q=80&fm=webp" alt="Charlie and the Chocolate Factory">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#d4edda; color:#155724;">Ages 7–12</span>
+        <div class="kids-book-title">Charlie and the Chocolate Factory</div>
+        <div class="kids-book-author">Roald Dahl</div>
+        <div>
+          <span class="kids-book-oldprice">₹499</span>
+          <span class="kids-book-price">₹299</span>
+          <span class="kids-book-off">40% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- The Lion, the Witch and the Wardrobe -->
+    <div class="kids-book-card" data-category="chapter">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=400&q=80&fm=webp" alt="Narnia">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#e2d9f3; color:#6f42c1;">Ages 9–14</span>
+        <div class="kids-book-title">The Lion, The Witch & The Wardrobe</div>
+        <div class="kids-book-author">C.S. Lewis</div>
+        <div>
+          <span class="kids-book-oldprice">₹499</span>
+          <span class="kids-book-price">₹299</span>
+          <span class="kids-book-off">40% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- Where the Wild Things Are -->
+    <div class="kids-book-card" data-category="picture">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80&fm=webp" alt="Where the Wild Things Are">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#d1ecf1; color:#0c5460;">Ages 3–7</span>
+        <div class="kids-book-title">Where the Wild Things Are</div>
+        <div class="kids-book-author">Maurice Sendak</div>
+        <div>
+          <span class="kids-book-oldprice">₹399</span>
+          <span class="kids-book-price">₹229</span>
+          <span class="kids-book-off">43% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- Percy Jackson -->
+    <div class="kids-book-card" data-category="chapter">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&q=80&fm=webp" alt="Percy Jackson">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#fff3cd; color:#856404;">Ages 9–14</span>
+        <div class="kids-book-title">Percy Jackson & The Lightning Thief</div>
+        <div class="kids-book-author">Rick Riordan</div>
+        <div>
+          <span class="kids-book-oldprice">₹599</span>
+          <span class="kids-book-price">₹379</span>
+          <span class="kids-book-off">37% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- Winnie the Pooh -->
+    <div class="kids-book-card" data-category="picture">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400&q=80&fm=webp" alt="Winnie the Pooh">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#d4edda; color:#155724;">Ages 4–8</span>
+        <div class="kids-book-title">Winnie-the-Pooh Complete Collection</div>
+        <div class="kids-book-author">A.A. Milne</div>
+        <div>
+          <span class="kids-book-oldprice">₹799</span>
+          <span class="kids-book-price">₹499</span>
+          <span class="kids-book-off">38% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+    <!-- The Jungle Book -->
+    <div class="kids-book-card" data-category="chapter">
+      <img class="kids-book-img" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=400&q=80&fm=webp" alt="The Jungle Book">
+      <div class="kids-book-body">
+        <span class="kids-age-tag" style="background:#d4edda; color:#155724;">Ages 8–13</span>
+        <div class="kids-book-title">The Jungle Book</div>
+        <div class="kids-book-author">Rudyard Kipling</div>
+        <div>
+          <span class="kids-book-oldprice">₹349</span>
+          <span class="kids-book-price">₹199</span>
+          <span class="kids-book-off">43% OFF</span>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ POPULAR SERIES ═══════════════ -->
+<section style="background:linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding:80px 40px;">
+  <div style="max-width:1400px; margin:0 auto;">
+    <div class="section-head" style="margin-bottom:40px;">
+      <h2 style="font-size:28px; font-weight:800;">🔥 Popular Series & Collections</h2>
+      <a href="404.html" class="view-all-link">VIEW ALL</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px;">
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Harry Potter series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">🧙‍♂️</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Harry Potter Series</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">7 Books by J.K. Rowling</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Box Set from ₹1,999</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Wimpy Kid series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">😄</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Diary of a Wimpy Kid</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">17 Books by Jeff Kinney</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Box Set from ₹2,499</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Percy Jackson series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">⚡</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Percy Jackson Series</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">5 Books by Rick Riordan</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Box Set from ₹1,799</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Narnia series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">🦁</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Chronicles of Narnia</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">7 Books by C.S. Lewis</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Box Set from ₹1,599</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Roald Dahl collection...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">🍫</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Roald Dahl Collection</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">15+ Books by Roald Dahl</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Box Set from ₹2,999</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Geronimo Stilton series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">🐭</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Geronimo Stilton</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">85+ Books by Elisabetta Dami</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Starter Pack from ₹799</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Magic Tree House series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">🌳</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Magic Tree House</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">30+ Books by Mary Pope Osborne</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Starter Pack from ₹899</div>
+      </div>
+
+      <div style="background:var(--surface); border-radius:16px; padding:28px; cursor:pointer; transition:all 0.3s;" onclick="showToast('Browsing Goosebumps series...')" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <div style="font-size:48px; margin-bottom:12px;">👻</div>
+        <h4 style="font-size:20px; font-weight:800; margin-bottom:6px;">Goosebumps</h4>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">60+ Books by R.L. Stine</p>
+        <div style="color:var(--success); font-weight:700; font-size:14px;">Starter Pack from ₹699</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY KIDS LOVE READING ═══════════════ -->
+<section style="padding:80px 40px; max-width:1400px; margin:0 auto; text-align:center;">
+  <h2 style="font-size:36px; font-weight:800; margin-bottom:12px;">Why Reading Matters for Kids 📖</h2>
+  <p style="color:var(--text-muted); max-width:600px; margin:0 auto 60px; line-height:1.6;">Every great reader starts with their first book. Here's what the research says about reading in childhood:</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:40px;">
+    <div style="background:var(--surface); padding:32px; border-radius:16px; border-top:4px solid #ff6b6b;">
+      <div style="font-size:48px; margin-bottom:16px;">🧠</div>
+      <h4 style="font-size:18px; font-weight:700; margin-bottom:8px;">Boosts Brain Power</h4>
+      <p style="color:var(--text-muted); font-size:14px; line-height:1.5;">Reading to children before age 5 significantly develops language and cognitive skills for school readiness.</p>
+    </div>
+    <div style="background:var(--surface); padding:32px; border-radius:16px; border-top:4px solid #feca57;">
+      <div style="font-size:48px; margin-bottom:16px;">💬</div>
+      <h4 style="font-size:18px; font-weight:700; margin-bottom:8px;">Expands Vocabulary</h4>
+      <p style="color:var(--text-muted); font-size:14px; line-height:1.5;">Children who read for 20 minutes a day are exposed to 1.8 million words per year — 4x more than non-readers.</p>
+    </div>
+    <div style="background:var(--surface); padding:32px; border-radius:16px; border-top:4px solid #48dbfb;">
+      <div style="font-size:48px; margin-bottom:16px;">❤️</div>
+      <h4 style="font-size:18px; font-weight:700; margin-bottom:8px;">Builds Empathy</h4>
+      <p style="color:var(--text-muted); font-size:14px; line-height:1.5;">Stories teach children to understand other perspectives and develop emotional intelligence and compassion.</p>
+    </div>
+    <div style="background:var(--surface); padding:32px; border-radius:16px; border-top:4px solid #a29bfe;">
+      <div style="font-size:48px; margin-bottom:16px;">🌟</div>
+      <h4 style="font-size:18px; font-weight:700; margin-bottom:8px;">Sparks Imagination</h4>
+      <p style="color:var(--text-muted); font-size:14px; line-height:1.5;">Books open entire worlds in a child's mind, fuelling creativity, innovation, and problem-solving skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PARENT TESTIMONIALS ═══════════════ -->
+<section style="background:var(--surface); padding:80px 40px;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <h2 style="font-size:28px; font-weight:800; text-align:center; margin-bottom:48px;">💬 What Parents Say</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;">
+
+      <div style="background:var(--surface); padding:32px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.06); border-top:4px solid #ff6b6b;">
+        <div style="color:#fbbf24; font-size:16px; margin-bottom:12px;">★★★★★</div>
+        <p style="font-style:italic; font-size:14px; line-height:1.6; color:var(--text-main); margin-bottom:20px;">"My 6-year-old was resistant to reading until we got the Gruffalo and the Roald Dahl set from Stackly. Now she reads for 30 minutes every night before bed!"</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="https://ui-avatars.com/api/?name=Meera+Kapoor&background=ff6b6b&color=fff&size=48" style="border-radius:50%;">
+          <div>
+            <div style="font-weight:700; font-size:13px;">Meera Kapoor</div>
+            <div style="color:var(--text-muted); font-size:12px;">Mother of 2 · Pune</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface); padding:32px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.06); border-top:4px solid #feca57;">
+        <div style="color:#fbbf24; font-size:16px; margin-bottom:12px;">★★★★★</div>
+        <p style="font-style:italic; font-size:14px; line-height:1.6; color:var(--text-main); margin-bottom:20px;">"Best selection of kids books online. My son is 11 and obsessed with Percy Jackson. Stackly had the full series in stock and delivered the box set in 1 day!"</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="https://ui-avatars.com/api/?name=Ramesh+Iyer&background=feca57&color=333&size=48" style="border-radius:50%;">
+          <div>
+            <div style="font-weight:700; font-size:13px;">Ramesh Iyer</div>
+            <div style="color:var(--text-muted); font-size:12px;">Father of 1 · Chennai</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface); padding:32px; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.06); border-top:4px solid #48dbfb;">
+        <div style="color:#fbbf24; font-size:16px; margin-bottom:12px;">★★★★★</div>
+        <p style="font-style:italic; font-size:14px; line-height:1.6; color:var(--text-main); margin-bottom:20px;">"The KIDS3 code gave us 3 books for the price of 2. My twins are now racing to finish their books first. Stackly has made reading a fun competition in our home!"</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="https://ui-avatars.com/api/?name=Sunita+Patel&background=48dbfb&color=333&size=48" style="border-radius:50%;">
+          <div>
+            <div style="font-weight:700; font-size:13px;">Sunita Patel</div>
+            <div style="color:var(--text-muted); font-size:12px;">Mother of twins · Ahmedabad</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="ecommerce-footer" style="background: linear-gradient(135deg, rgba(10,10,20,0.95), rgba(7,11,19,0.95)); border-top: 1px solid rgba(255,255,255,0.08);">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <a href="index.html" class="logo" style="margin-bottom:16px; display:inline-block; font-size:24px; font-weight:800; letter-spacing:-0.5px; color:var(--secondary); text-decoration:none;"><img src="stackly_logo_final.webp" alt="Stackly Logo" style="height: 80px; width: auto; object-fit: contain;"></a>
+      <p style="color:var(--text-muted); font-size:13px; line-height:1.6; margin-bottom:24px;">Your premier e-commerce destination for quality products at best prices. Shop with confidence and enjoy seamless shopping experience.</p>
+      <div class="footer-socials" style="display:flex; gap:12px;">
+        <a href="404.html" aria-label="Facebook" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+        </a>
+        <a href="404.html" aria-label="Instagram" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051C.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="404.html" aria-label="Twitter (X)" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="404.html" aria-label="LinkedIn" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="404.html" aria-label="YouTube" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.52 3.545 12 3.545 12 3.545s-7.52 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.868.507 9.388.507 9.388.507s7.52 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="kids.html">Kids &amp; Teens</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="offers.html">Offers &amp; Deals</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Customer Service</h4>
+      <ul class="footer-links">
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">FAQs</a></li>
+        <li><a href="404.html">Shipping Policy</a></li>
+        <li><a href="404.html">Returns &amp; Refunds</a></li>
+        <li><a href="404.html">Track Order</a></li>
+        <li><a href="404.html">Live Chat Support</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Stay Updated</h4>
+      <p style="color:var(--text-muted); font-size:13px; line-height:1.6; margin-bottom:16px;">Subscribe to our newsletter</p>
+      <form style="display:flex; flex-direction:column; gap:8px;" onsubmit="event.preventDefault(); window.showToast ? window.showToast('Subscribed to newsletter! 📩') : alert('Subscribed!'); this.reset();">
+        <input type="email" placeholder="Your email address" style="padding:10px 16px; border-radius:6px; border:1px solid var(--border-light); background:var(--surface); color:var(--text-main); font-size:13px;" required pattern="^[^\s@]+@gmail\.com$" oninvalid="this.setCustomValidity('Please enter a valid Gmail address (ending in @gmail.com).')" oninput="this.setCustomValidity('')">
+        <button type="submit" style="padding:10px; background:var(--primary); color:white; border:none; border-radius:6px; font-weight:700; cursor:pointer; font-size:13px; transition:background 0.2s;" onmouseover="this.style.background='var(--primary-hover)'" onmouseout="this.style.background='var(--primary)'">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div style="max-width:1600px; margin:40px auto 0; padding:24px 0 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; border-top:1px solid var(--border-light);">
+    <span style="font-size:13px; color:var(--text-muted);">© 2026 Stackly. All rights reserved.</span>
+    <div style="font-size:13px; color:var(--text-muted); display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+      <a href="404.html" style="text-decoration:none; color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Terms of Service</a>
+      <a href="404.html" style="text-decoration:none; color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+function filterBooks(category) {
+  // Update active pill
+  document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  // Show/hide book cards
+  const cards = document.querySelectorAll('.kids-book-card');
+  let visibleCount = 0;
+  cards.forEach(card => {
+    const match = category === 'all' || card.dataset.category === category;
+    card.style.display = match ? '' : 'none';
+    if (match) visibleCount++;
+  });
+
+  // Update count label
+  const countEl = document.querySelector('#allBooks .section-head span');
+  if (countEl) {
+    const label = category === 'all' ? 'All Kids Books' :
+                  category === 'picture' ? 'Picture Books' :
+                  category === 'board' ? 'Board Books' : 'Chapter Books';
+    document.querySelector('#allBooks .section-head h2').textContent = '📖 ' + label;
+    countEl.textContent = visibleCount + ' book' + (visibleCount !== 1 ? 's' : '') + ' found';
+  }
+}
+</script>
+</body>
+</html>
+

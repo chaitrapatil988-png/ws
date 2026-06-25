@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly — 404 Page Not Found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css?v=1.1">
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .error-container {
+    background: rgba(15, 15, 15, 0.85); /* Premium glass */
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 60px 48px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .error-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+  }
+  .status-code {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .error-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .error-desc {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  .btn-utility {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-utility:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.25);
+    transform: translateY(-2px);
+  }
+</style>
+  <link rel="icon" href="stackly_logo_final.webp" type="image/webp">
+</head>
+<body class="grid-bg">
+
+<!-- Cinematic background image overlay -->
+<img src="404_bg.webp" alt="Lost Library Background" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; filter: brightness(0.4) contrast(1.1); opacity: 0.9;">
+
+<div class="error-container">
+  <div class="status-code">404</div>
+  <h1 class="error-title">Lost in Translation</h1>
+  <p class="error-desc">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+  <div class="btn-group">
+    <button onclick="window.history.back()" class="btn-utility">
+      <span>←</span> Go Back
+    </button>
+    <a href="index.html" class="btn-utility">
+      <span>🏠</span> Back to Home
+    </a>
+  </div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</body>
+</html>

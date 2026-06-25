@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly — Offers & Deals</title>
+<meta name="description" content="Best deals and offers on books at Stackly. Coupon codes, bank offers, category deals and more.">
+<link rel="stylesheet" href="styles.css?v=1.1">
+<style>
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,63,108,0.4); }
+    50% { box-shadow: 0 0 0 16px rgba(255,63,108,0); }
+  }
+  @keyframes ticker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .countdown-box {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 80px;
+    animation: pulse-glow 2s infinite;
+  }
+  .countdown-num {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1;
+    display: block;
+  }
+  .countdown-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; margin-top: 6px; }
+  .bank-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1.5px solid var(--border-light);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .bank-card:hover { border-color: var(--primary); box-shadow: 0 12px 32px rgba(255,63,108,0.12); transform: translateY(-4px); }
+  .coupon-card {
+    background: var(--surface);
+    border: 2px dashed var(--border-light);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .coupon-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--primary);
+    border-radius: 16px 0 0 16px;
+  }
+  .coupon-card:hover { border-color: var(--primary); box-shadow: 0 8px 24px rgba(255,63,108,0.1); }
+  .coupon-code {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+    background: rgba(255,63,108,0.08);
+    padding: 10px 20px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .copy-btn {
+    padding: 10px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .copy-btn:hover { background: #e0345e; }
+  .cat-deal-card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    height: 220px;
+  }
+  .cat-deal-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s;
+    display: block;
+  }
+  .cat-deal-card:hover img { transform: scale(1.08); }
+  .cat-deal-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 24px 20px 20px;
+  }
+  .deal-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ticker-wrap {
+    background: var(--night);
+    color: white;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-text {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  body {
+    background-color: #0b1120;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #ffffff !important;
+  }
+  p, span, div {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  .section-title-v2 {
+    color: #ffffff !important;
+  }
+  .section-title-v2 div {
+    background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+  }
+  .section-wrapper-v2 {
+    background: linear-gradient(135deg, rgba(10, 16, 32, 0.85), rgba(15, 23, 42, 0.65)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
+  }
+  .bank-card, .coupon-card {
+    background: rgba(30, 41, 59, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+</style>
+  <link rel="icon" href="stackly_logo_final.webp" type="image/webp">
+
+</head>
+<body class="mesh-bg">
+
+<video autoplay loop muted playsinline style="position: fixed; top: 0; left: 0; min-width: 100%; min-height: 100%; z-index: -2; object-fit: cover; filter: brightness(0.25) contrast(1.2); opacity: 0.9;">
+  <source src="https://assets.mixkit.co/videos/preview/mixkit-red-ink-in-water-1184-large.mp4" type="video/mp4">
+</video>
+
+
+<!-- HEADER -->
+<header class="top-header">
+  <div class="header-main">
+    <a href="index.html" class="logo"><img src="stackly_logo_final.webp" alt="Stackly Logo" class="logo-img"></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="kids.html">Kids</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="offers.html" class="active">Offers</a>
+    
+      <div class="mobile-action-icons">
+      <a href="login.html" class="animate-pulse" style="color: var(--text-main); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Log in</a>
+      <a href="register.html" class="btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 8px; text-decoration: none; display: inline-block;">Get Started</a>
+    </div>
+    </nav>
+        <div class="action-icons">
+      <a href="login.html" class="animate-pulse" style="color: var(--text-main); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Log in</a>
+      <a href="register.html" class="btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 8px; text-decoration: none; display: inline-block;">Get Started</a>
+    </div>
+  
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <span class="ticker-text">🔥 MEGA BOOK SALE LIVE &nbsp;&nbsp;|&nbsp;&nbsp; Use BOOKS20 for 20% OFF &nbsp;&nbsp;|&nbsp;&nbsp; FREE DELIVERY on orders above ₹299 &nbsp;&nbsp;|&nbsp;&nbsp; KIDS3 — Buy 2 Get 1 FREE on Kids Books &nbsp;&nbsp;|&nbsp;&nbsp; STUDENT15 — Extra 15% for students &nbsp;&nbsp;|&nbsp;&nbsp; 4.8★ Rated by 1 Million+ readers &nbsp;&nbsp;|&nbsp;&nbsp; 🔥 MEGA BOOK SALE LIVE &nbsp;&nbsp;|&nbsp;&nbsp; Use BOOKS20 for 20% OFF &nbsp;&nbsp;|&nbsp;&nbsp; FREE DELIVERY on orders above ₹299</span>
+</div>
+
+<!-- HERO BANNER WITH COUNTDOWN -->
+<section class="hero-banner" style="background-image: url('assets/offers_bg.webp');">
+  <div class="hero-banner-content">
+    <div style="display:inline-block; background:rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); padding:6px 20px; border-radius:30px; font-size:12px; font-weight:700; letter-spacing:2px; margin-bottom:20px; text-transform:uppercase;">⚡ Limited Time Offer</div>
+    <h1 class="hero-banner-title" style="font-size: 64px; margin-bottom: 8px;">MEGA BOOK SALE</h1>
+    <p class="hero-banner-subtitle" style="font-size: 22px; font-weight: 600; margin-bottom: 40px;">50–80% OFF on 10,000+ Books</p>
+    
+    <div style="margin-bottom:0;">
+      <p style="font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; opacity:0.8; margin-bottom:16px; color: white;">SALE ENDS IN</p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <div class="countdown-box"><span class="countdown-num" id="cdHours">23</span><span class="countdown-label">Hours</span></div>
+        <div style="font-size:44px; font-weight:900; align-self:center; opacity:0.7; color: white;">:</div>
+        <div class="countdown-box"><span class="countdown-num" id="cdMins">59</span><span class="countdown-label">Minutes</span></div>
+        <div style="font-size:44px; font-weight:900; align-self:center; opacity:0.7; color: white;">:</div>
+        <div class="countdown-box"><span class="countdown-num" id="cdSecs">59</span><span class="countdown-label">Seconds</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANK OFFERS -->
+<section style="max-width:1400px; margin:80px auto; padding:0 40px;">
+  <div class="section-head" style="margin-bottom:32px;">
+    <h2 style="font-size:28px; font-weight:800;">💳 Bank & Payment Offers</h2>
+    <a href="404.html" class="view-all-link">VIEW ALL</a>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:20px;">
+    <div class="bank-card">
+      <div style="font-size:32px; margin-bottom:12px; color:#003399; font-weight:900; font-family:serif;">HDFC</div>
+      <div style="background:rgba(255,63,108,0.1); color:var(--primary); font-size:22px; font-weight:900; padding:8px; border-radius:8px; margin-bottom:12px;">10% OFF</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.4;">On HDFC Credit & Debit Cards. Min. spend ₹1,500. Max discount ₹300.</p>
+      <button class="btn-primary" style="width:100%; border:2px solid transparent; padding: 12px 16px; font-size:13px; margin-top: auto;" onclick="window.location.href='404.html'">COPY CODE</button>
+    </div>
+    <div class="bank-card">
+      <div style="font-size:32px; margin-bottom:12px; color:#1a3c6e; font-weight:900; font-family:serif;">SBI</div>
+      <div style="background:rgba(3,166,133,0.1); color:var(--success); font-size:22px; font-weight:900; padding:8px; border-radius:8px; margin-bottom:12px;">8% OFF</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.4;">On SBI Credit Cards. Min. spend ₹999. Valid on all categories.</p>
+      <button class="btn-primary" style="width:100%; border:2px solid transparent; padding: 12px 16px; font-size:13px; margin-top: auto;" onclick="window.location.href='404.html'">COPY CODE</button>
+    </div>
+    <div class="bank-card">
+      <div style="font-size:32px; margin-bottom:12px; font-weight:900; color:#002970;">Paytm</div>
+      <div style="background:rgba(0,41,112,0.08); color:#002970; font-size:22px; font-weight:900; padding:8px; border-radius:8px; margin-bottom:12px;">₹150 Back</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.4;">Cashback to Paytm wallet. Min. spend ₹799. One per user.</p>
+      <button class="btn-primary" style="width:100%; border:2px solid transparent; padding: 12px 16px; font-size:13px; margin-top: auto;" onclick="window.location.href='404.html'">COPY CODE</button>
+    </div>
+    <div class="bank-card">
+      <div style="font-size:32px; margin-bottom:12px; font-weight:900; color:#ff9900;">Amazon</div>
+      <div style="background:rgba(255,153,0,0.1); color:#cc7700; font-size:22px; font-weight:900; padding:8px; border-radius:8px; margin-bottom:12px;">12% OFF</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.4;">On Amazon Pay UPI & Cards. Min. spend ₹599. Max ₹200 off.</p>
+      <button class="btn-primary" style="width:100%; border:2px solid transparent; padding: 12px 16px; font-size:13px; margin-top: auto;" onclick="window.location.href='404.html'">COPY CODE</button>
+    </div>
+    <div class="bank-card">
+      <div style="font-size:32px; margin-bottom:12px; font-weight:900; color:#800000; font-family:serif;">AXIS</div>
+      <div style="background:rgba(128,0,0,0.08); color:#800000; font-size:22px; font-weight:900; padding:8px; border-radius:8px; margin-bottom:12px;">15% OFF</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.4;">On Axis Bank Burgundy Cards. Min. spend ₹2,000. Max ₹500 off.</p>
+      <button class="btn-primary" style="width:100%; border:2px solid transparent; padding: 12px 16px; font-size:13px; margin-top: auto;" onclick="window.location.href='404.html'">COPY CODE</button>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVE COUPON CODES -->
+<section style="background:var(--surface); padding:80px 40px;">
+  <div style="max-width:1400px; margin:0 auto;">
+    <div class="section-head" style="margin-bottom:32px;">
+      <h2 style="font-size:28px; font-weight:800;">🎟️ Active Coupon Codes</h2>
+      <span style="font-size:14px; color:var(--success); font-weight:700;">8 Coupons Available</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 420px),1fr)); gap:16px;">
+
+      <div class="coupon-card">
+        <div class="coupon-code">BOOKS20</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">20% off on all books</div>
+          <div style="font-size:12px; color:var(--text-muted);">Min. order ₹499 · Valid till 30 Jun 2026</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card">
+        <div class="coupon-code">KIDS3</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Buy 2 Get 1 FREE on Kids Books</div>
+          <div style="font-size:12px; color:var(--text-muted);">No min. order · Valid till 15 Jul 2026</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card">
+        <div class="coupon-code">STUDENT15</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">15% off — Verified Students Only</div>
+          <div style="font-size:12px; color:var(--text-muted);">Min. order ₹299 · Requires .edu email</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card" style="border-color:var(--primary);">
+        <div class="coupon-code" style="background:rgba(255,63,108,0.15);">SUMMER50</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">50% off on select titles 🔥</div>
+          <div style="font-size:12px; color:var(--primary); font-weight:600;">HOT DEAL · Min. order ₹799 · 2 days left!</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card">
+        <div class="coupon-code">BOX10</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Extra 10% off on all Box Sets</div>
+          <div style="font-size:12px; color:var(--text-muted);">Min. order ₹999 · Valid till 31 Jul 2026</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card">
+        <div class="coupon-code">NEWUSER30</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">30% off — New Users Only</div>
+          <div style="font-size:12px; color:var(--text-muted);">Min. order ₹399 · First order only</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card">
+        <div class="coupon-code">ACADEMIC25</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">25% off on all Textbooks</div>
+          <div style="font-size:12px; color:var(--text-muted);">Min. order ₹599 · Valid till 15 Aug 2026</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+      <div class="coupon-card">
+        <div class="coupon-code">WEEKEND40</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; margin-bottom:4px;">40% off — This Weekend Only!</div>
+          <div style="font-size:12px; color:var(--success); font-weight:600;">Sat & Sun only · Min. order ₹699</div>
+        </div>
+        <button class="btn-primary" style="border:2px solid transparent; padding: 8px 16px; font-size:12px;" onclick="window.location.href='404.html'">COPY</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY DEALS -->
+<section style="max-width:1400px; margin:80px auto; padding:0 40px;">
+  <div class="section-head" style="margin-bottom:32px;">
+    <h2 style="font-size:28px; font-weight:800;">📂 Deals by Category</h2>
+    <a href="404.html" class="view-all-link">VIEW ALL</a>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:20px;">
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80&fm=webp" alt="Engineering">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">UP TO 60% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Engineering Books</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=80&fm=webp" alt="Kids">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">BUY 2 GET 1 FREE</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Kids Books</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80&fm=webp" alt="Textbooks">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">UP TO 50% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Academic Textbooks</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=600&q=80&fm=webp" alt="Self Help">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">FLAT 40% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Self-Help Books</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&q=80&fm=webp" alt="Bestsellers">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">UP TO 35% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Bestsellers</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80&fm=webp" alt="Box Sets">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">EXTRA 10% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Book Box Sets</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href=\'404.html\'">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80&fm=webp" alt="Sci-Fi">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">FLAT 30% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Sci-Fi & Fantasy</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+    <div class="cat-deal-card" onclick="window.location.href='404.html'">
+      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=80&fm=webp" alt="Fiction">
+      <div class="cat-deal-overlay">
+        <div class="deal-badge">UP TO 45% OFF</div>
+        <div style="color:white; font-size:18px; font-weight:800;">Fiction & Literature</div>
+        <button class="btn-primary" style="margin-top: 12px; border:2px solid transparent; padding: 8px 16px; font-size: 13px;" onclick="event.stopPropagation(); window.location.href='404.html'">Shop Now →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEAL OF THE HOUR -->
+<section style="background:linear-gradient(135deg, #ff3f6c 0%, #c4184a 100%); padding:80px 40px;">
+  <div style="max-width:1000px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:40px;">
+      <div style="background:rgba(255,255,255,0.2); display:inline-block; padding:6px 20px; border-radius:30px; font-size:13px; font-weight:700; color:white; letter-spacing:2px; margin-bottom:12px;">⏰ DEAL OF THE HOUR</div>
+      <h2 style="font-size:36px; font-weight:900; color:white;">Limited Stock — Grab It Fast!</h2>
+    </div>
+    <div class="split-layout" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 60px; background:var(--surface); border-radius:20px; padding:40px; align-items:center;">
+      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&q=80&fm=webp" style="width:240px; height:320px; object-fit:cover; border-radius:12px; box-shadow:0 16px 40px rgba(0,0,0,0.2);">
+      <div>
+        <div style="background:var(--primary); color:white; display:inline-block; padding:6px 16px; border-radius:30px; font-size:13px; font-weight:800; margin-bottom:16px;">70% OFF — TODAY ONLY</div>
+        <h3 style="font-size:28px; font-weight:800; margin-bottom:8px; color:var(--text-main);">Atomic Habits</h3>
+        <p style="color:var(--text-muted); margin-bottom:20px;">by James Clear — Hardcover Edition</p>
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+          <span style="font-size:40px; font-weight:900; color:var(--primary);">₹299</span>
+          <span style="text-decoration:line-through; color:var(--text-muted); font-size:20px;">₹999</span>
+          <span style="background:rgba(3,166,133,0.1); color:var(--success); font-weight:800; padding:6px 14px; border-radius:8px;">You save ₹700!</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn-primary" style="border:2px solid transparent;" onclick="window.location.href='404.html'">ADD TO BAG</button>
+          <button class="btn-primary" style="border:2px solid transparent;" onclick="window.location.href='404.html'">❤️ WISHLIST</button>
+        </div>
+        <p style="color:var(--text-muted); font-size:13px; margin-top:16px;">⚡ Only 24 units left in stock!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ecommerce-footer" style="background: linear-gradient(135deg, rgba(10,10,20,0.95), rgba(7,11,19,0.95)); border-top: 1px solid rgba(255,255,255,0.08);">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <a href="index.html" class="logo" style="margin-bottom:16px; display:inline-block; font-size:24px; font-weight:800; letter-spacing:-0.5px; color:var(--secondary); text-decoration:none;"><img src="stackly_logo_final.webp" alt="Stackly Logo" style="height: 80px; width: auto; object-fit: contain;"></a>
+      <p style="color:var(--text-muted); font-size:13px; line-height:1.6; margin-bottom:24px;">Your premier e-commerce destination for quality products at best prices. Shop with confidence and enjoy seamless shopping experience.</p>
+      <div class="footer-socials" style="display:flex; gap:12px;">
+        <a href="404.html" aria-label="Facebook" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+        </a>
+        <a href="404.html" aria-label="Instagram" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051C.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="404.html" aria-label="Twitter (X)" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="404.html" aria-label="LinkedIn" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="404.html" aria-label="YouTube" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.52 3.545 12 3.545 12 3.545s-7.52 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.868.507 9.388.507 9.388.507s7.52 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="kids.html">Kids &amp; Teens</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="offers.html">Offers &amp; Deals</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Customer Service</h4>
+      <ul class="footer-links">
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">FAQs</a></li>
+        <li><a href="404.html">Shipping Policy</a></li>
+        <li><a href="404.html">Returns &amp; Refunds</a></li>
+        <li><a href="404.html">Track Order</a></li>
+        <li><a href="404.html">Live Chat Support</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Stay Updated</h4>
+      <p style="color:var(--text-muted); font-size:13px; line-height:1.6; margin-bottom:16px;">Subscribe to our newsletter</p>
+      <form style="display:flex; flex-direction:column; gap:8px;" onsubmit="event.preventDefault(); window.showToast ? window.showToast('Subscribed to newsletter! 📩') : alert('Subscribed!'); this.reset();">
+        <input type="email" placeholder="Your email address" style="padding:10px 16px; border-radius:6px; border:1px solid var(--border-light); background:var(--surface); color:var(--text-main); font-size:13px;" required pattern="^[^\s@]+@gmail\.com$" oninvalid="this.setCustomValidity('Please enter a valid Gmail address (ending in @gmail.com).')" oninput="this.setCustomValidity('')">
+        <button type="submit" style="padding:10px; background:var(--primary); color:white; border:none; border-radius:6px; font-weight:700; cursor:pointer; font-size:13px; transition:background 0.2s;" onmouseover="this.style.background='var(--primary-hover)'" onmouseout="this.style.background='var(--primary)'">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div style="max-width:1600px; margin:40px auto 0; padding:24px 0 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; border-top:1px solid var(--border-light);">
+    <span style="font-size:13px; color:var(--text-muted);">© 2026 Stackly. All rights reserved.</span>
+    <div style="font-size:13px; color:var(--text-muted); display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+      <a href="404.html" style="text-decoration:none; color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Terms of Service</a>
+      <a href="404.html" style="text-decoration:none; color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+<script>
+  // Countdown timer
+  let total = 23*3600 + 59*60 + 59;
+  function tick() {
+    const h = Math.floor(total/3600);
+    const m = Math.floor((total%3600)/60);
+    const s = total % 60;
+    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+    if (total > 0) total--;
+    setTimeout(tick, 1000);
+  }
+  tick();
+</script>
+
+<script>
+function handleReferral() {
+    var linkInput = document.getElementById("refLinkInput");
+    var link = linkInput.value;
+    if (link) {
+        if (link.startsWith("http") || link.includes("stackly.com")) {
+            navigator.clipboard.writeText(link).catch(function(e) {});
+            alert("Link copied to clipboard: " + link);
+        } else {
+            var newCode = "https://stackly.com/r/" + link.toUpperCase();
+            linkInput.value = newCode;
+            alert("Invalid full link. Referral coupon code automatically formatted to: " + newCode);
+        }
+    } else {
+        alert("Please enter a link first.");
+    }
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</body>
+</html>
+

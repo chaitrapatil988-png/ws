@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly</title>
+<meta name="description" content="India's most trusted online bookstore for curated reads, bestsellers, and academic excellence. 100% authentic books with express shipping.">
+<link rel="stylesheet" href="styles.css?v=1.1">
+<link rel="stylesheet" href="animations.css">
+<style>
+  .kids-hero {
+    background: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #8b5cf6 100%);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .kids-hero::before {
+    content: '📚 ⭐ 🦁 🐘 🚀 🌈 🦋 🎨 🎠 🐶 🦄 🌟';
+    position: absolute;
+    font-size: 40px;
+    top: 10px;
+    left: 0;
+    right: 0;
+    opacity: 0.15;
+    letter-spacing: 20px;
+    white-space: nowrap;
+  }
+  .kids-hero h1 {
+    font-size: 60px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .kids-hero p {
+    font-size: 20px;
+    color: rgba(255,255,255,0.9);
+    max-width: 580px;
+    margin: 0 auto 32px;
+    line-height: 1.5;
+    position: relative;
+  }
+  .category-pill {
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 2px solid var(--border-light);
+    background: var(--surface);
+    transition: all 0.2s;
+    white-space: nowrap;
+    color: var(--text-main);
+  }
+  .category-pill:hover, .category-pill.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .section-title-v2 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .section-title-v2 div {
+    background: linear-gradient(135deg, #f43f5e, #ec4899, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-elegant-graphic {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 350px;
+    border-radius: 24px;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.15);
+    transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hero-elegant-graphic:hover {
+    transform: perspective(1000px) rotateY(-2deg) rotateX(2deg) translateY(-10px);
+  }
+
+
+  .hero-3-books {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+  .hero-book-stack {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -70px;
+    margin-top: -100px;
+    width: 140px;
+    height: 200px;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: -8px 12px 24px rgba(0,0,0,0.5);
+    border-left: 3px solid rgba(255,255,255,0.4);
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hero-book-1 {
+    transform: translateX(-95px) rotate(-15deg) translateY(15px);
+    z-index: 1;
+    filter: brightness(0.7);
+  }
+  .hero-book-2 {
+    transform: translateX(0) rotate(0deg);
+    z-index: 3;
+    box-shadow: -15px 20px 40px rgba(0,0,0,0.6);
+  }
+  .hero-book-3 {
+    transform: translateX(95px) rotate(15deg) translateY(15px);
+    z-index: 2;
+    filter: brightness(0.7);
+  }
+
+  .hero-3-books:hover .hero-book-1 { transform: translateX(-110px) rotate(-20deg) translateY(5px); filter: brightness(0.9); }
+  .hero-3-books:hover .hero-book-2 { transform: translateX(0) rotate(0deg) translateY(-10px) scale(1.05); filter: brightness(1.05); }
+  .hero-3-books:hover .hero-book-3 { transform: translateX(110px) rotate(20deg) translateY(5px); filter: brightness(0.9); }
+
+
+  .blob-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+  }
+</style>
+  <link rel="icon" href="stackly_logo_final.webp" type="image/webp">
+
+</head>
+<body class="mesh-bg" style="background-color: #0b1120;">
+
+<!-- ═══════════════ MEGA HEADER ═══════════════ -->
+<header class="top-header">
+  <div class="header-main">
+    <a href="index.html" class="logo"><img src="stackly_logo_final.webp" alt="Stackly Logo" class="logo-img"></a>
+    
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="kids.html">Kids</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="offers.html">Offers</a>
+    
+      <div class="mobile-action-icons">
+      <a href="login.html" class="animate-pulse" style="color: var(--text-main); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Log in</a>
+      <a href="register.html" class="btn-primary" style="padding: 10px 24px; font-weight: 800; border-radius: 8px; text-decoration: none; display: inline-block;">Get Started</a>
+    </div>
+    </nav>
+    
+    <div class="action-icons">
+      <a href="login.html" class="animate-pulse" style="color: var(--text-main); font-weight: 700; text-decoration: none; padding: 8px 16px; border-radius: 8px; transition: background 0.3s; white-space: nowrap;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Log in</a>
+      <a href="register.html" class="btn-primary" style="padding: 9px 20px; font-weight: 800; font-size: 13px; border-radius: 8px; text-decoration: none; display: inline-block; white-space: nowrap;">Get Started</a>
+    </div>
+  
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+
+
+
+<!-- ═══════════════ CINEMATIC HERO WITH BOOKS PANEL ═══════════════ -->
+<section class="cinematic-hero" id="heroSection">
+
+  <!-- BACKGROUND SLIDESHOW -->
+  <div class="hero-bg-slideshow" id="heroBgSlideshow">
+    <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80&fm=webp');"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1920&q=80&fm=webp');"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&q=80&fm=webp');"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=1920&q=80&fm=webp');"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1920&q=80&fm=webp');"></div>
+  </div>
+  <div class="hero-cinematic-overlay"></div>
+
+
+  <!-- HERO INNER LAYOUT -->
+  <div class="hero-inner-layout">
+
+    <!-- LEFT: TEXT CONTENT -->
+    <div class="hero-left-content">
+      <div class="hero-badge animate-pulse entrance-slide">🌟 EDITOR'S CHOICE 2026</div>
+      <h1 class="hero-title entrance-slide entrance-delay-1">Discover Worlds<br><span class="gradient-text">Beyond Imagination</span></h1>
+      <p class="hero-subtitle entrance-slide entrance-delay-2">Curated collections, award-winning authors, and stories that stay with you forever. Over 2 million books waiting to be explored.</p>
+      <div class="hero-actions entrance-slide entrance-delay-3">
+        <a href="404.html" class="btn-primary animate-shimmer" style="position:relative; overflow:hidden;">SHOP NOW</a>
+        <a href="404.html" class="btn-secondary">VIEW OFFERS</a>
+      </div>
+      <!-- SLIDE INDICATORS REMOVED -->
+    </div>
+
+    <!-- RIGHT: BOOKS PANEL -->
+    <div class="blob-container entrance-slide entrance-delay-2">
+      <div class="animated-blob continuous-float"></div>
+      <div class="hero-3-books continuous-float">
+        <img src="book_cover_1.webp" class="hero-book-stack hero-book-1">
+        <img src="book_cover_2.webp" class="hero-book-stack hero-book-2">
+        <img src="book_cover_3.webp" class="hero-book-stack hero-book-3">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORFUL OFFER STRIP -->
+<div class="colorful-strip">
+  <span>🎁</span>
+  <span>BUY 2 GET 1 FREE on all Children's Picture Books — Use code <b>KIDS3</b> at checkout!</span>
+</div>
+
+<script>
+// Cinematic hero background slideshow
+(function() {
+  var slides = document.querySelectorAll('.hero-slide');
+  var dots = document.querySelectorAll('.hdot');
+  var current = 0;
+  function goHeroSlide(n) {
+    slides[current].classList.remove('active');
+    if (dots.length && dots[current]) dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    if (dots.length && dots[current]) dots[current].classList.add('active');
+  }
+  window.goHeroSlide = goHeroSlide;
+  setInterval(function() { goHeroSlide(current + 1); }, 5000);
+  window.toggleDealsSection = function() {
+    var c = document.getElementById('dealsContent');
+    var a = document.getElementById('dealArrow');
+    if (!c) return;
+    var open = c.style.display !== 'none';
+    c.style.display = open ? 'none' : 'block';
+    if (a) a.textContent = open ? '▼' : '▲';
+  };
+})();
+</script>
+
+<!-- ═══════════════ VALUE PROPS ═══════════════ -->
+<section class="value-props reveal reveal-group premium-section-container" style="background: linear-gradient(135deg, rgba(10,10,20,0.92), rgba(10,10,20,0.78)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; border:none; box-shadow:none;">
+  <div class="prop-item reveal-item vp-card" style="display: flex; align-items: center; gap: 24px; background: white; padding: 28px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: all 0.3s; border-top: 5px solid #ff6b6b;">
+    <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #f43f5e, #e11d48); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(255,107,107,0.3);">🚚</div>
+    <div>
+      <h4 style="font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #dc2626;">Free Shipping</h4>
+      <p style="font-size: 14px; color: var(--text-muted);">On orders over ₹499</p>
+    </div>
+  </div>
+  <div class="prop-item reveal-item vp-card" style="display: flex; align-items: center; gap: 24px; background: white; padding: 28px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: all 0.3s; border-top: 5px solid #feca57;">
+    <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #f59e0b, #fbbf24); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(254,202,87,0.3);">🛡️</div>
+    <div>
+      <h4 style="font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #e67e22;">100% Authentic</h4>
+      <p style="font-size: 14px; color: var(--text-muted);">Genuine products only</p>
+    </div>
+  </div>
+  <div class="prop-item reveal-item vp-card" style="display: flex; align-items: center; gap: 24px; background: white; padding: 28px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: all 0.3s; border-top: 5px solid #48dbfb;">
+    <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #06b6d4, #22d3ee); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(72,219,251,0.3);">↩️</div>
+    <div>
+      <h4 style="font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #0097b2;">Easy Returns</h4>
+      <p style="font-size: 14px; color: var(--text-muted);">14-day return policy</p>
+    </div>
+  </div>
+  <div class="prop-item reveal-item vp-card" style="display: flex; align-items: center; gap: 24px; background: white; padding: 28px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: all 0.3s; border-top: 5px solid #a29bfe;">
+    <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #8b5cf6, #a78bfa); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(162,155,254,0.3);">🔒</div>
+    <div>
+      <h4 style="font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #5f27cd;">Secure Payment</h4>
+      <p style="font-size: 14px; color: var(--text-muted);">256-bit encryption</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CIRCULAR CATEGORIES (MYNTRA STYLE) ═══════════════ -->
+<div class="circular-cats-wrapper reveal">
+  <a href="404.html" class="circular-cat">
+    <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&q=80&fm=webp" class="circular-cat-img">
+    <div class="circular-cat-label">FICTION</div>
+  </a>
+  <a href="404.html" class="circular-cat">
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80&fm=webp" class="circular-cat-img">
+    <div class="circular-cat-label">SCI-FI</div>
+  </a>
+  <a href="404.html" class="circular-cat">
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80&fm=webp" class="circular-cat-img">
+    <div class="circular-cat-label">BUSINESS</div>
+  </a>
+  <a href="404.html" class="circular-cat">
+    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80&fm=webp" class="circular-cat-img">
+    <div class="circular-cat-label">ACADEMICS</div>
+  </a>
+  <a href="404.html" class="circular-cat">
+    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80&fm=webp" class="circular-cat-img">
+    <div class="circular-cat-label">AWARD WINNERS</div>
+  </a>
+  <a href="404.html" class="circular-cat">
+    <img src="book_cover_1.webp" class="circular-cat-img">
+    <div class="circular-cat-label">NEW ARRIVALS</div>
+  </a>
+</div>
+
+
+<!-- ═══════════════ STAFF PICKS (BOOK OF THE MONTH) ═══════════════ -->
+<section class="staff-picks reveal" style="background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,41,59,0.7)), url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll;">
+  <div class="staff-picks-container">
+    <div class="staff-picks-image zoom-wrap tilt-card headline-book-3d-area">
+      <div class="book-3d-wrap">
+        <div class="book-3d">
+          <div class="book-3d-front">
+            <img src="assets/cover_midnight_library.webp" alt="Book of the month">
+          </div>
+          <div class="book-3d-spine" style="background: linear-gradient(90deg, #0f172a, #1e293b);"></div>
+          <div class="book-3d-page"></div>
+        </div>
+      </div>
+    </div>
+    <div class="staff-picks-info">
+      <div class="badge-glass" style="background:var(--primary); color:white; margin-bottom:16px; padding: 4px 12px; border-radius: 4px; display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px;">BOOK OF THE MONTH</div>
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 16px; line-height: 1.1;">The Midnight Library</h2>
+      <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 24px;">"Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived." - Matt Haig</p>
+      <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 32px;">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&fm=webp" style="width:50px; height:50px; border-radius:50%; object-fit:cover;">
+        <div>
+          <div style="font-weight: 700;">Sarah Jenkins</div>
+          <div style="font-size: 14px; color: var(--text-muted);">Head Curator</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+        <a href="404.html" class="btn-primary animate-shimmer" style="position:relative; overflow:hidden; padding: 16px 32px; display: inline-block; font-weight: 800; border-radius: 4px; text-decoration: none; width: 240px; text-align: center; box-sizing: border-box;">GET IT AT 30% OFF</a>
+        <button id="excerptBtn" onclick="window.location.href='404.html'" class="btn-secondary" style="padding: 16px 32px; font-weight: 800; border-radius: 4px; cursor: pointer; border: 1px solid var(--border-light); width: 240px; text-align: center; box-sizing: border-box;">READ PREVIEW</button>
+      </div>
+      
+      <!-- COLLAPSIBLE EXCERPT PANEL -->
+      <div class="excerpt-collapse" id="excerptCollapse">
+        <div class="excerpt-content">
+          <div class="excerpt-quote-icon">“</div>
+          <p id="excerptText">Between life and death there is a library, she said. And within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived. To see how things would be if you had made other choices... Would you have done anything different, if you had the chance to undo your regrets? Nora had never felt so sure that she wanted to die, but now she was forced to look at all the lives she might have lived, and decide what truly makes life worth living.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════════ TRENDING NOW ═══════════════ -->
+<section class="section-wrapper-v2 reveal" style="background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,41,59,0.7)), url('https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll; border-radius: 24px; padding: 40px 20px; max-width: 1520px; margin: 0 auto; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
+  <div class="section-title-v2" style="margin-bottom: 40px;">
+    <div>🔥 Trending Now</div>
+    <a href="404.html" class="view-all-v2">View All</a>
+  </div>
+  <div class="product-grid" id="booksGrid" >
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════════ TOP PUBLISHERS ═══════════════ -->
+<section class="publisher-wrapper reveal">
+  <div class="section-title-v2" style="justify-content:center; margin-bottom:0;">
+    <div style="font-size:24px;">100% Authentic Books from Top Publishers</div>
+  </div>
+  <div class="publisher-grid">
+    <div class="publisher-logo">PENGUIN</div>
+    <div class="publisher-logo">HARPERCOLLINS</div>
+    <div class="publisher-logo">SCHOLASTIC</div>
+    <div class="publisher-logo">MACMILLAN</div>
+    <div class="publisher-logo">SIMON & SCHUSTER</div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY READERS LOVE US ═══════════════ -->
+<section style="padding: 40px 20px; max-width: 1600px; margin: 0 auto; text-align: center; background: linear-gradient(135deg, rgba(10,10,20,0.92), rgba(10,10,20,0.78)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll; border-radius: 24px; margin-bottom: 60px;">
+  <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px; background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Why Readers Love Stackly 📖</h2>
+  <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 60px; line-height: 1.6;">More than just a bookstore. Here is why millions of readers choose Stackly:</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+
+    <div class="fun-stat-card" style="background: white; border-radius: 20px; padding: 32px; border-top: 5px solid #ff6b6b; box-shadow: 0 8px 24px rgba(255,107,107,0.15);">
+      <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #ff6b6b, #ee5a24); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 20px rgba(255,107,107,0.3);">⚡</div>
+      <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #dc2626;">Lightning Delivery</h4>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Same-day and next-day delivery across 10,000+ pincodes in India.</p>
+    </div>
+
+    <div class="fun-stat-card" style="background: white; border-radius: 20px; padding: 32px; border-top: 5px solid #feca57; box-shadow: 0 8px 24px rgba(254,202,87,0.15);">
+      <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #feca57, #ff9f43); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 20px rgba(254,202,87,0.3);">🛡️</div>
+      <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #e67e22;">100% Authentic</h4>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Every book sourced directly from publishers. No counterfeits, ever.</p>
+    </div>
+
+    <div class="fun-stat-card" style="background: white; border-radius: 20px; padding: 32px; border-top: 5px solid #48dbfb; box-shadow: 0 8px 24px rgba(72,219,251,0.15);">
+      <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #48dbfb, #0abde3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 20px rgba(72,219,251,0.3);">💬</div>
+      <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #0097b2;">Expert Curation</h4>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">Handpicked by bibliophiles. Every shelf is crafted with care for real readers.</p>
+    </div>
+
+    <div class="fun-stat-card" style="background: white; border-radius: 20px; padding: 32px; border-top: 5px solid #a29bfe; box-shadow: 0 8px 24px rgba(162,155,254,0.15);">
+      <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #a29bfe, #6c5ce7); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 20px rgba(162,155,254,0.3);">🌟</div>
+      <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #5f27cd;">Happy Readers</h4>
+      <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">50,000+ readers trust us. 4.8/5 average rating across 20,000+ reviews.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ CUSTOMER REVIEWS ═══════════════ -->
+<section class="reviews-wrapper reveal" style="background: linear-gradient(135deg, rgba(10,10,20,0.92), rgba(10,10,20,0.78)), url('https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll; padding: 40px 20px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-title-v2" style="justify-content: center; margin-bottom: 48px;">
+      <div style="font-size: 24px;">💬 Loved By Readers</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+
+      <div style="background: var(--surface); padding: 32px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-top: 4px solid #ff6b6b;">
+        <div style="color: #fbbf24; font-size: 16px; margin-bottom: 12px;">★★★★★</div>
+        <p style="font-style: italic; font-size: 14px; line-height: 1.6; color: var(--text-main); margin-bottom: 20px;">"Stackly is my absolute favorite place to buy books. The packaging is always pristine, and my orders arrive the very next day. Highly recommended!"</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #E0F2FE; color: #0284C7; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 18px;">A</div>
+          <div>
+            <div style="font-weight: 700; font-size: 13px;">Anjali Sharma</div>
+            <div style="color: var(--text-muted); font-size: 12px;">Avid Reader · Mumbai</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--surface); padding: 32px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-top: 4px solid #feca57;">
+        <div style="color: #fbbf24; font-size: 16px; margin-bottom: 12px;">★★★★★</div>
+        <p style="font-style: italic; font-size: 14px; line-height: 1.6; color: var(--text-main); margin-bottom: 20px;">"I couldn't believe the discounts during the Reading Festival. I managed to grab the entire Dune series for 50% off. Best e-commerce bookstore in India."</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #FEE2E2; color: #DC2626; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 18px;">R</div>
+          <div>
+            <div style="font-weight: 700; font-size: 13px;">Rahul Desai</div>
+            <div style="color: var(--text-muted); font-size: 12px;">Sci-Fi Fan · Bengaluru</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--surface); padding: 32px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-top: 4px solid #48dbfb;">
+        <div style="color: #fbbf24; font-size: 16px; margin-bottom: 12px;">★★★★★</div>
+        <p style="font-style: italic; font-size: 14px; line-height: 1.6; color: var(--text-main); margin-bottom: 20px;">"The curated collections make it so easy to find my next weekend read. The books are 100% genuine and the customer service is top notch."</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #F0FDF4; color: #16A34A; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 18px;">P</div>
+          <div>
+            <div style="font-weight: 700; font-size: 13px;">Priya Patel</div>
+            <div style="color: var(--text-muted); font-size: 12px;">Book Club Lead · Pune</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MINI KIDS BOOKSHELF ═══════════════ -->
+<section class="premium-section-container" style="margin-bottom: 60px; background: linear-gradient(135deg, rgba(10,10,20,0.9), rgba(10,10,20,0.7)), url('https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll;">
+  <div style="max-width: 1440px; margin: 0 auto;">
+    <div class="section-title-v2" style="margin-bottom: 40px;">
+      <div>🧸 Mini Kids Bookshelf</div>
+      <a href="404.html" class="view-all-v2">Shop All Kids Books</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=400&q=80&fm=webp" alt="Harry Potter">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#fff3cd; color:#856404;">Ages 9–12</span>
+          <div class="ks-title">Harry Potter & the Philosopher's Stone</div>
+          <div class="ks-author">J.K. Rowling</div>
+          <div>
+            <span class="ks-oldprice">₹699</span>
+            <span class="ks-price">₹449</span>
+            <span class="ks-off">36% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1617438817509-70e91ad264a5?w=400&q=80&fm=webp" alt="The Gruffalo">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#d4edda; color:#155724;">Ages 3–6</span>
+          <div class="ks-title">The Gruffalo</div>
+          <div class="ks-author">Julia Donaldson</div>
+          <div>
+            <span class="ks-oldprice">₹399</span>
+            <span class="ks-price">₹249</span>
+            <span class="ks-off">38% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1610116306796-6fea9f4fae38?w=400&q=80&fm=webp" alt="Very Hungry Caterpillar">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#d1ecf1; color:#0c5460;">Ages 0–3</span>
+          <div class="ks-title">The Very Hungry Caterpillar</div>
+          <div class="ks-author">Eric Carle</div>
+          <div>
+            <span class="ks-oldprice">₹349</span>
+            <span class="ks-price">₹199</span>
+            <span class="ks-off">43% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1629992101753-56d196c8aabb?w=400&q=80&fm=webp" alt="Diary of a Wimpy Kid">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#fff3cd; color:#856404;">Ages 8–13</span>
+          <div class="ks-title">Diary of a Wimpy Kid</div>
+          <div class="ks-author">Jeff Kinney</div>
+          <div>
+            <span class="ks-oldprice">₹550</span>
+            <span class="ks-price">₹349</span>
+            <span class="ks-off">37% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="book_cover_2.webp" alt="Charlie and the Chocolate Factory">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#d4edda; color:#155724;">Ages 7–12</span>
+          <div class="ks-title">Charlie and the Chocolate Factory</div>
+          <div class="ks-author">Roald Dahl</div>
+          <div>
+            <span class="ks-oldprice">₹499</span>
+            <span class="ks-price">₹299</span>
+            <span class="ks-off">40% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80&fm=webp" alt="Where the Wild Things Are">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#d4edda; color:#155724;">Ages 4–8</span>
+          <div class="ks-title">Where the Wild Things Are</div>
+          <div class="ks-author">Maurice Sendak</div>
+          <div>
+            <span class="ks-oldprice">₹450</span>
+            <span class="ks-price">₹299</span>
+            <span class="ks-off">33% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1544716278-e513176f20b5?w=400&q=80&fm=webp" alt="Matilda">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#fff3cd; color:#856404;">Ages 8–12</span>
+          <div class="ks-title">Matilda</div>
+          <div class="ks-author">Roald Dahl</div>
+          <div>
+            <span class="ks-oldprice">₹399</span>
+            <span class="ks-price">₹249</span>
+            <span class="ks-off">37% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+      <div class="kids-style-card animate-pop">
+        <img class="ks-img" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&q=80&fm=webp" alt="The Lion, the Witch and the Wardrobe">
+        <div class="ks-body">
+          <span class="ks-age-tag" style="background:#fff3cd; color:#856404;">Ages 9–14</span>
+          <div class="ks-title">The Lion, the Witch and the Wardrobe</div>
+          <div class="ks-author">C.S. Lewis</div>
+          <div>
+            <span class="ks-oldprice">₹599</span>
+            <span class="ks-price">₹399</span>
+            <span class="ks-off">33% OFF</span>
+          </div>
+          <button class="btn-primary" style="border:2px solid transparent; width:100%; margin-top:12px;" onclick="event.stopPropagation(); window.location.href='404.html'">ADD TO BAG</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT STORE ═══════════════ -->
+<section class="about-store reveal" style="padding: 40px 20px; max-width: 1400px; margin: 0 auto;">
+  <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: linear-gradient(135deg, rgba(10,10,20,0.92), rgba(10,10,20,0.78)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80&fm=webp'); background-size: cover; background-position: center; background-attachment: scroll; border-radius: 24px; padding: 40px; box-shadow: 0 12px 40px rgba(0,0,0,0.08);">
+    <div style="flex: 1; min-width: 300px;">
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 16px; color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.15);">More Than Just a Bookstore 📚</h2>
+      <p style="font-size: 15px; color: rgba(255,255,255,0.95); line-height: 1.6; margin-bottom: 24px; text-shadow: 0 1px 4px rgba(0,0,0,0.1);">Founded in 2026, Stackly started with a simple mission: to make reading accessible, enjoyable, and magical for everyone. We carefully curate our shelves with 100% authentic books directly from top publishers. Whether you are looking for the next gripping thriller, a cozy romance, or an insightful biography, we have something perfect for you.</p>
+      <div style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+        <div style="background: white; padding: 12px 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+          <div style="font-size: 24px; font-weight: 900; color: #ff6b6b;">2M+</div>
+          <div style="font-size: 14px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Books Sold</div>
+        </div>
+        <div style="background: white; padding: 12px 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+          <div style="font-size: 24px; font-weight: 900; color: #feca57;">50k+</div>
+          <div style="font-size: 14px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Happy Readers</div>
+        </div>
+        <div style="background: white; padding: 12px 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+          <div style="font-size: 24px; font-weight: 900; color: #48dbfb;">100%</div>
+          <div style="font-size: 14px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Authenticity</div>
+        </div>
+      </div>
+      <a href="404.html" class="btn-primary" style="display: inline-block; background: white; color: #ff6b6b; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">READ OUR FULL STORY</a>
+    </div>
+    <div style="flex: 1; min-width: 300px;">
+      <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&q=80&fm=webp" alt="Inside Stackly Bookstore" style="width: 100%; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); transform: perspective(1000px) rotateY(-5deg); transition: transform 0.5s;">
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="ecommerce-footer" style="background: linear-gradient(135deg, rgba(10,10,20,0.95), rgba(7,11,19,0.95)); border-top: 1px solid rgba(255,255,255,0.08);">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <a href="index.html" class="logo" style="margin-bottom:16px; display:inline-block; font-size:24px; font-weight:800; letter-spacing:-0.5px; color:var(--secondary); text-decoration:none;"><img src="stackly_logo_final.webp" alt="Stackly Logo" style="height: 80px; width: auto; object-fit: contain;"></a>
+      <p style="color:var(--text-muted); font-size:13px; line-height:1.6; margin-bottom:24px;">Your premier e-commerce destination for quality products at best prices. Shop with confidence and enjoy seamless shopping experience.</p>
+      <div class="footer-socials" style="display:flex; gap:12px;">
+        <a href="404.html" aria-label="Facebook" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+        </a>
+        <a href="404.html" aria-label="Instagram" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051C.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="404.html" aria-label="Twitter (X)" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="404.html" aria-label="LinkedIn" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="404.html" aria-label="YouTube" style="background:rgba(255,255,255,0.06); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:all 0.2s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.52 3.545 12 3.545 12 3.545s-7.52 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.868.507 9.388.507 9.388.507s7.52 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="kids.html">Kids &amp; Teens</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="offers.html">Offers &amp; Deals</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Customer Service</h4>
+      <ul class="footer-links">
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">FAQs</a></li>
+        <li><a href="404.html">Shipping Policy</a></li>
+        <li><a href="404.html">Returns &amp; Refunds</a></li>
+        <li><a href="404.html">Track Order</a></li>
+        <li><a href="404.html">Live Chat Support</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Stay Updated</h4>
+      <p style="color:var(--text-muted); font-size:13px; line-height:1.6; margin-bottom:16px;">Subscribe to our newsletter</p>
+      <form style="display:flex; flex-direction:column; gap:8px;" onsubmit="event.preventDefault(); window.showToast ? window.showToast('Subscribed to newsletter! 📩') : alert('Subscribed!'); this.reset();">
+        <input type="email" placeholder="Your email address" style="padding:10px 16px; border-radius:6px; border:1px solid var(--border-light); background:var(--surface); color:var(--text-main); font-size:13px;" required pattern="^[^\s@]+@gmail\.com$" oninvalid="this.setCustomValidity('Please enter a valid Gmail address (ending in @gmail.com).')" oninput="this.setCustomValidity('')">
+        <button type="submit" style="padding:10px; background:var(--primary); color:white; border:none; border-radius:6px; font-weight:700; cursor:pointer; font-size:13px; transition:background 0.2s;" onmouseover="this.style.background='var(--primary-hover)'" onmouseout="this.style.background='var(--primary)'">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div style="max-width:1600px; margin:40px auto 0; padding:24px 0 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; border-top:1px solid var(--border-light);">
+    <span style="font-size:13px; color:var(--text-muted);">© 2026 Stackly. All rights reserved.</span>
+    <div style="font-size:13px; color:var(--text-muted); display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+      <a href="404.html" style="text-decoration:none; color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Terms of Service</a>
+      <a href="404.html" style="text-decoration:none; color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+  
+  <!-- CART DRAWER -->
+  
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</body>
+</html>
+
